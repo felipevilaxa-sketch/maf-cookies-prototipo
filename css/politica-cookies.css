@@ -1,0 +1,38 @@
+/* Página Política de Cookies · mismo lenguaje que /terminos-condiciones de MAF */
+#cookiePolicy .headings h1 { color: #000; font-size: 24px; font-weight: 400; line-height: 120%; margin-bottom: 10px; }
+#cookiePolicy .border-bottom-gray { border-bottom: 1px solid #878e9f; }
+#cookiePolicy .pol { padding-bottom: 64px; }
+#cookiePolicy .pol h2 { margin: 40px 0 16px; font-size: 20px; line-height: 140%; font-weight: 400; color: #000; scroll-margin-top: 120px; }
+#cookiePolicy .pol h2:first-child { margin-top: 16px; }
+#cookiePolicy .pol p { margin: 0 0 12px; font-size: 16px; line-height: 150%; color: #535862; }
+#cookiePolicy .pol strong { color: #222323; font-weight: 500; }
+
+/* Cada categoría es destino de "Quiero saber más" */
+#cookiePolicy .pol-cat { margin: 20px 0; padding: 20px; border-radius: 10px; background: #f8f8f8; scroll-margin-top: 120px; }
+#cookiePolicy .pol-cat:target { box-shadow: inset 4px 0 0 #eb0a1e; }
+#cookiePolicy .pol-cat > p { margin-bottom: 16px; }
+
+#cookiePolicy .pol-table { background: #fff; border-radius: 10px; border: 1px solid #e4e6eb; overflow: hidden; }
+#cookiePolicy table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; color: #535862; }
+#cookiePolicy th { background: #fff; color: #222323; font-weight: 500; text-align: left; padding: 12px 16px; border-bottom: 1px solid #e4e6eb; }
+#cookiePolicy td { padding: 12px 16px; border-top: 1px solid #e4e6eb; vertical-align: top; }
+#cookiePolicy tbody tr:first-child td { border-top: 0; }
+#cookiePolicy td:first-child { color: #222323; word-break: break-word; }
+#cookiePolicy td small { color: #878e9f; font-size: 12px; }
+#cookiePolicy tr.is-empty td { color: #878e9f; font-style: italic; }
+
+#cookiePolicy .pol-end { margin-top: 40px; padding-top: 24px; border-top: 1px solid #e4e6eb; }
+#cookiePolicy .pol-version { font-size: 13px; color: #878e9f; margin-bottom: 12px; }
+
+/* Mobile: cada fila de la tabla se vuelve una tarjeta (sin desplazamiento lateral) */
+@media (max-width: 767.98px) {
+  #cookiePolicy .pol-cat { padding: 16px; }
+  #cookiePolicy .pol-table { border: 0; background: transparent; }
+  #cookiePolicy thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #cookiePolicy table, #cookiePolicy tbody, #cookiePolicy tr, #cookiePolicy td { display: block; width: 100%; }
+  #cookiePolicy tr { background: #fff; border: 1px solid #e4e6eb; border-radius: 10px; margin-bottom: 8px; padding: 4px 0; }
+  #cookiePolicy td { border: 0; padding: 6px 14px; display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
+  #cookiePolicy td::before { content: attr(data-label); color: #878e9f; font-size: 12px; line-height: 20px; }
+  #cookiePolicy tr.is-empty td { display: block; }
+  #cookiePolicy tr.is-empty td::before { content: none; }
+}

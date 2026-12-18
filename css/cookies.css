@@ -1,0 +1,274 @@
+/* =========================================================
+   Banner y diálogo de cookies · estética del sitio MAF
+   Rubik, rojo MAF, botones pill (como "Portal Privado" / "Paga tu Cuenta"),
+   tarjetas blancas con radio 15 y sombra suave.
+   Regla legal: "Aceptar todas" y "Rechazar opcionales" tienen el mismo estilo
+   (.cc-btn--choice) en el banner y en el diálogo.
+   ========================================================= */
+:root {
+  --cc-red: #eb0a1e;
+  --cc-red-dark: #c00818;
+  --cc-negro: #222323;
+  --cc-grey2: #535862;
+  --cc-grey1: #878e9f;
+  --cc-grey4: #f8f8f8;
+  --cc-line: #e4e6eb;
+}
+
+.cc-banner, .cc-modal, .cc-toast { font-family: Rubik, Arial, sans-serif; }
+.cc-banner *, .cc-modal *, .cc-toast * { box-sizing: border-box; }
+
+/* ---------- Botones ---------- */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: 2px solid var(--cc-red);  /* como .btn-maf-solid / .btn-maf-outline del header */
+  font: 500 15px/1.2 Rubik, Arial, sans-serif;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+/* Aceptar y Rechazar: idénticos */
+.cc-btn--choice { background: var(--cc-red); color: #fff; }
+.cc-btn--choice:hover { background: #ff5a5f; border-color: #ff5a5f; }   /* hover de .btn-maf-solid */
+/* Secundarios (como "Paga tu Cuenta"): Configurar / Guardar preferencias */
+.cc-btn--outline { background: #fff; color: var(--cc-red); }
+.cc-btn--outline:hover { background: #fff; color: #4d4d4d; border-color: #4d4d4d; }   /* hover de .btn-maf-outline */
+
+.cc-btn:focus-visible, .cc-close:focus-visible, .cc-more:focus-visible,
+.cc-link:focus-visible, .cc-switch input:focus-visible + .cc-switch__track {
+  outline: 2px solid var(--cc-negro);
+  outline-offset: 2px;
+}
+
+.cc-link { color: var(--cc-red); text-decoration: underline; text-underline-offset: 2px; }
+.cc-link:hover { color: var(--cc-red-dark); }
+
+/* ---------- Banner ---------- */
+.cc-banner {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1080;
+  padding: 0 16px 24px;
+  pointer-events: none;           /* solo la tarjeta recibe clics */
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.cc-banner.is-visible { transform: none; opacity: 1; }
+.cc-banner__inner {
+  pointer-events: auto;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;         /* texto arriba a todo el ancho, acciones en una fila abajo */
+  align-items: stretch;
+  gap: 16px;
+  padding: 24px 32px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(34, 35, 35, .18);
+  border-top: 4px solid var(--cc-red);
+}
+.cc-banner__body { flex: 1; min-width: 0; }
+.cc-banner__title { margin: 0 0 6px; font-size: 20px; line-height: 28px; font-weight: 500; color: var(--cc-negro); }
+.cc-banner__text { margin: 0; font-size: 14px; line-height: 21px; color: var(--cc-grey2); }
+.cc-more {
+  display: none;
+  margin-top: 4px; padding: 4px 0;
+  border: 0; background: none;
+  font: 500 14px/20px Rubik, Arial, sans-serif;
+  color: var(--cc-red); text-decoration: underline; text-underline-offset: 2px;
+  cursor: pointer;
+}
+/* Una fila: Configurar (link) · Rechazar opcionales · Aceptar todas */
+.cc-banner__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.cc-banner__actions .cc-btn--choice { width: 210px; }   /* mismo ancho exacto: regla legal */
+
+/* Configurar: botón secundario, un poco separado de la decisión */
+.cc-btn--configure { margin-right: 8px; }
+
+/* ---------- Diálogo ---------- */
+html.cc-lock { overflow: hidden; }
+.cc-modal { position: fixed; inset: 0; z-index: 1090; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.cc-overlay { position: absolute; inset: 0; background: rgba(34, 35, 35, .55); opacity: 0; transition: opacity .2s; }
+.cc-dialog {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .25);
+  outline: none;
+  transform: translateY(12px);
+  opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.cc-modal.is-open .cc-overlay { opacity: 1; }
+.cc-modal.is-open .cc-dialog { transform: none; opacity: 1; }
+
+.cc-dialog__header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 16px 16px 32px;
+  border-bottom: 1px solid var(--cc-line);
+}
+.cc-dialog__header h2 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 500; color: var(--cc-negro); }
+.cc-close {
+  flex: none; width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--cc-negro); cursor: pointer;
+}
+.cc-close:hover { background: var(--cc-grey4); }
+
+/* Solo el contenido se desplaza: los botones quedan siempre visibles */
+.cc-dialog__body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 32px 8px; overscroll-behavior: contain; }
+.cc-dialog__intro { margin: 0 0 8px; font-size: 15px; line-height: 22px; color: var(--cc-grey2); }
+
+.cc-purposes { list-style: none; margin: 0; padding: 0; }
+.cc-purpose { padding: 16px 0; border-top: 1px solid var(--cc-line); }
+.cc-purpose:first-child { border-top: 0; }
+.cc-purpose__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cc-purpose__name { margin: 0; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--cc-negro); cursor: pointer; }
+.cc-purpose__desc { margin: 6px 0 4px; font-size: 14px; line-height: 20px; color: var(--cc-grey2); }
+.cc-purpose__more { font-size: 14px; line-height: 20px; }
+
+.cc-always {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 30px;
+  background: var(--cc-grey4);
+  font-size: 13px; line-height: 18px; font-weight: 500;
+  color: var(--cc-grey2);
+}
+
+.cc-switch { position: relative; flex: none; display: inline-flex; }
+.cc-switch input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer; z-index: 1;
+}
+.cc-switch__track {
+  position: relative; width: 48px; height: 28px; border-radius: 14px;
+  background: #b9bdc7; transition: background-color .15s;
+}
+.cc-switch__track::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transition: transform .15s;
+}
+.cc-switch input:checked + .cc-switch__track { background: var(--cc-red); }
+.cc-switch input:checked + .cc-switch__track::after { transform: translateX(20px); }
+
+.cc-dialog__footer {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 32px 24px;
+  border-top: 1px solid var(--cc-line);
+}
+.cc-dialog__footer .cc-btn--save { margin-right: auto; }
+.cc-dialog__footer .cc-btn--choice { width: 200px; flex-shrink: 0; }   /* mismo ancho exacto: regla legal */
+
+/* ---------- Aviso de confirmación ---------- */
+.cc-toast {
+  position: fixed; left: 50%; bottom: calc(var(--cc-banner-h, 0px) + 24px); z-index: 1100;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 30px;
+  background: var(--cc-negro); color: #fff;
+  font-size: 15px; line-height: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+  transform: translate(-50%, 16px); opacity: 0;
+  transition: transform .25s ease, opacity .25s ease;
+  max-width: calc(100% - 32px);
+}
+.cc-toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
+.cc-toast svg { flex: none; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991.98px) {
+  .cc-banner__inner { padding: 24px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767.98px) {
+  /* Banner: hoja inferior compacta; el texto se recorta con "Ver más"
+     para no tapar casi toda la pantalla (problema detectado en el flujo) */
+  .cc-banner { padding: 0; }
+  .cc-banner__inner { gap: 16px; padding: 20px 16px 22px; border-radius: 15px 15px 0 0; }
+  .cc-banner__title { font-size: 18px; line-height: 24px; }
+  .cc-banner__text {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .cc-banner__text.is-expanded { display: block; -webkit-line-clamp: unset; max-height: 40vh; overflow-y: auto; }
+  .cc-more { display: inline-block; }
+  .cc-more[hidden] { display: none; }
+  /* Rechazar | Aceptar lado a lado; Configurar (secundario) debajo, a la izquierda y del mismo ancho */
+  .cc-banner__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+  .cc-banner__actions .cc-btn--choice { width: auto; min-width: 0; }
+  .cc-banner__actions .cc-btn--configure { grid-column: 1; grid-row: 2; width: auto; margin: 4px 0 0; }   /* misma columna y ancho que Rechazar */
+  .cc-btn { padding: 10px 12px; font-size: 14px; }
+
+  /* Diálogo: hoja inferior; botones fijos abajo */
+  .cc-modal { align-items: flex-end; padding: 0; }
+  .cc-dialog {
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    border-radius: 15px 15px 0 0;
+    transform: translateY(40px);
+  }
+  .cc-dialog__header { padding: 16px 8px 12px 16px; }
+  .cc-dialog__header h2 { font-size: 20px; line-height: 26px; }
+  .cc-dialog__body { padding: 12px 16px 4px; }
+  .cc-dialog__footer {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 12px 16px 16px;
+    box-shadow: 0 -6px 16px rgba(34, 35, 35, .06);
+  }
+  .cc-dialog__footer .cc-btn--save { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .cc-dialog__footer .cc-btn--choice { width: auto; min-width: 0; }
+  .cc-toast { bottom: calc(var(--cc-banner-h, 0px) + 64px); font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-banner, .cc-overlay, .cc-dialog, .cc-toast, .cc-switch__track, .cc-switch__track::after { transition: none; }
+}
+
+/* ---------- Solo prototipo: botón para reiniciar el flujo ----------
+   Fijo en la esquina inferior izquierda de la pantalla, sobre el banner. */
+.cc-proto-reset {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1085;                 /* sobre el banner, bajo el diálogo */
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 8px 16px 8px 12px;
+  border: 1px dashed #878e9f;
+  border-radius: 30px;
+  background: rgba(34, 35, 35, .88);
+  color: #fff;
+  font: 500 13px/1.2 Rubik, Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+  transition: background-color .15s;
+}
+.cc-proto-reset:hover { background: #222323; }
+.cc-proto-reset:focus-visible { outline: 2px solid var(--cc-red); outline-offset: 2px; }
+/* Mobile: solo el ícono, abajo a la derecha (la esquina izquierda la ocupa Configurar) */
+@media (max-width: 767.98px) {
+  .cc-proto-reset { left: auto; right: 10px; bottom: 10px; width: 36px; height: 36px; min-height: 0; padding: 0; justify-content: center; }
+  .cc-proto-reset span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
