@@ -234,12 +234,12 @@ html.cc-lock { overflow: hidden; }
   .cc-dialog__header h2 { font-size: 20px; line-height: 26px; }
   .cc-dialog__body { padding: 12px 16px 4px; }
   .cc-dialog__footer {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;   /* columnas exactas: mismo ancho */
     padding: 12px 16px 16px;
     box-shadow: 0 -6px 16px rgba(34, 35, 35, .06);
   }
-  .cc-dialog__footer .cc-btn--save { grid-column: 1 / -1; grid-row: 2; margin: 0; }
-  .cc-dialog__footer .cc-btn--choice { width: auto; min-width: 0; }
+  .cc-dialog__footer .cc-btn--save { grid-column: 1; grid-row: 2; margin: 0; }   /* igual que Configurar en el banner: izquierda, mismo ancho */
+  .cc-dialog__footer .cc-btn { width: auto; min-width: 0; padding-left: 8px; padding-right: 8px; }
   .cc-toast { bottom: calc(var(--cc-banner-h, 0px) + 64px); font-size: 14px; }
 }
 

@@ -139,10 +139,10 @@
       more.textContent = exp ? t.readLessLabel : t.readMoreLabel;
     });
 
-    // Reserva espacio al final de la página para que el banner no tape el footer
+    // El banner flota sobre la página (sin reservar espacio bajo el footer).
+    // Solo se publica su alto para ubicar el aviso (toast) sobre él.
     function pad() {
       var h = banner ? banner.offsetHeight : 0;
-      document.body.style.paddingBottom = h ? h + 'px' : '';
       document.documentElement.style.setProperty('--cc-banner-h', h + 'px');
       if (banner) syncMore();
     }
@@ -157,7 +157,6 @@
     if (ro) ro.disconnect();
     banner.remove();
     banner = null;
-    document.body.style.paddingBottom = '';
     document.documentElement.style.setProperty('--cc-banner-h', '0px');
   }
 
